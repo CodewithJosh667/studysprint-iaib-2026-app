@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+  --ss-bg: #090d16;
+  --ss-surface: #111625;
+  --ss-surface-2: #161d30;
+  --ss-border: rgba(255, 255, 255, 0.07);
+  --ss-text: #f8fafc;
+  --app-bg: var(--ss-bg);
+  --card-bg: var(--ss-surface);
+  --card-alt: var(--ss-surface-2);
+  --text-main: var(--ss-text);
+}
+
+:root[data-theme='midnight-obsidian'] {
+  --ss-bg: #090d16;
+  --ss-surface: #111625;
+  --ss-surface-2: #161d30;
+  --ss-border: rgba(255, 255, 255, 0.07);
+  --ss-text: #f8fafc;
+}
+
+:root[data-theme='aurora-forest'] {
+  --ss-bg: #04120e;
+  --ss-surface: #0a201a;
+  --ss-surface-2: #0f2b23;
+  --ss-border: rgba(52, 211, 153, 0.14);
+  --ss-text: #ecfdf5;
+}
+
+:root[data-theme='royal-violet'] {
+  --ss-bg: #0a0716;
+  --ss-surface: #140f27;
+  --ss-surface-2: #1b1534;
+  --ss-border: rgba(167, 139, 250, 0.14);
+  --ss-text: #faf5ff;
+}
+
+:root[data-theme='solar-amber'] {
+  --ss-bg: #120c06;
+  --ss-surface: #1d140a;
+  --ss-surface-2: #271c0f;
+  --ss-border: rgba(251, 191, 36, 0.14);
+  --ss-text: #fffbeb;
+}
+
+:root[data-theme='oceanic-slate'] {
+  --ss-bg: #07111c;
+  --ss-surface: #0e1d2e;
+  --ss-surface-2: #14273d;
+  --ss-border: rgba(56, 189, 248, 0.14);
+  --ss-text: #f0f9ff;
+}
+
+:root[data-theme='crisp-daylight'] {
+  --ss-bg: #f3f6fb;
+  --ss-surface: #ffffff;
+  --ss-surface-2: #eef2f8;
+  --ss-border: rgba(15, 23, 42, 0.09);
+  --ss-text: #0f172a;
+}
+
+:root[data-theme='warm-parchment'] {
+  --ss-bg: #f7f1e5;
+  --ss-surface: #fffdf9;
+  --ss-surface-2: #efe6d5;
+  --ss-border: rgba(92, 62, 34, 0.12);
+  --ss-text: #2c1e14;
+}
+
+:root[data-font='plus-jakarta'] {
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+}
+
+:root[data-font='outfit'] {
+  --font-body: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Outfit', sans-serif;
+}
+
+:root[data-font='inter'] {
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Outfit', 'Inter', sans-serif;
+}
+
+:root[data-font='space-grotesk'] {
+  --font-body: 'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+}
+
+:root[data-font='comic-sans'] {
+  --font-body: 'Comic Sans MS', 'Comic Sans', 'Comic Neue', 'Chalkboard SE', cursive, sans-serif;
+  --font-display: 'Comic Sans MS', 'Comic Sans', 'Comic Neue', 'Chalkboard SE', cursive, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    font-family: var(--font-body);
+    background-color: var(--ss-bg);
+    color: var(--ss-text);
+    font-size: 16px;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.ss-card {
+  border: 1px solid var(--ss-border);
+  background-color: var(--ss-surface);
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.25);
+  transition: transform 200ms ease-out, border-color 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.ss-card-hover:hover {
+  border-color: rgba(129, 140, 248, 0.3);
+  transform: translateY(-2px);
+}
+
+@keyframes xpShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+.animate-xp-shimmer {
+  animation: xpShimmer 2.4s ease-in-out infinite;
+}
+
+@keyframes robotWalkBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  25% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(1deg);
+  }
+  75% {
+    transform: translateY(-5px) rotate(-1.5deg);
+  }
+}
+
+@keyframes legStrideLeft {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(-14deg);
+  }
+}
+
+@keyframes legStrideRight {
+  0%, 100% {
+    transform: translateY(-3px) rotate(14deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+@keyframes celebrateJump {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  40% {
+    transform: translateY(-14px) scale(1.07);
+  }
+  65% {
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+@keyframes angryShake {
+  0%, 100% {
+    transform: translateX(0px) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-3px) rotate(-2deg);
+  }
+  40% {
+    transform: translateX(3px) rotate(2deg);
+  }
+  60% {
+    transform: translateX(-2px) rotate(-1.5deg);
+  }
+  80% {
+    transform: translateX(2px) rotate(1.5deg);
+  }
+}
+
+@keyframes blinkEye {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes pointFinger {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes countdownFlyInCenter {
+  0% {
+    opacity: 0;
+    transform: translateX(-60vw) scale(0.85);
+  }
+  26% {
+    opacity: 1;
+    transform: translateX(0vw) scale(1.1);
+  }
+  68% {
+    opacity: 1;
+    transform: translateX(0vw) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(18vw) scale(0.9);
+  }
+}
+
+@keyframes brainGrowPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 22px rgba(52, 211, 153, 0.55));
+  }
+  50% {
+    transform: scale(1.07);
+    filter: drop-shadow(0 0 44px rgba(52, 211, 153, 0.95));
+  }
+}
+
+@keyframes neuralRingSpin {
+  0% {
+    transform: rotate(0deg) scale(0.98);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.04);
+  }
+  100% {
+    transform: rotate(360deg) scale(0.98);
+  }
+}
+
+@keyframes floatUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.85);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0px) scale(1.05);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.95);
+  }
+}
+
+@keyframes popScale {
+  0% {
+    transform: scale(0.75);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-robot-walk {
+  animation: robotWalkBob 1.7s ease-in-out infinite;
+}
+.animate-leg-left {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: legStrideLeft 0.7s ease-in-out infinite;
+}
+.animate-leg-right {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: legStrideRight 0.7s ease-in-out infinite;
+}
+.animate-celebrate-jump {
+  animation: celebrateJump 1.05s ease-in-out infinite;
+}
+.animate-angry-shake {
+  animation: angryShake 1.3s ease-in-out infinite;
+}
+.animate-blink-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blinkEye 3.6s ease-in-out infinite;
+}
+.animate-point-finger {
+  animation: pointFinger 0.9s ease-in-out infinite;
+}
+.animate-countdown-fly {
+  animation: countdownFlyInCenter 0.74s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-brain-grow {
+  animation: brainGrowPulse 2.2s ease-in-out infinite;
+}
+.animate-neural-ring {
+  animation: neuralRingSpin 10s linear infinite;
+}
+.animate-float-xp {
+  animation: floatUpFade 2.2s ease-out forwards;
+}
+.animate-pop-scale {
+  animation: popScale 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.scanline-grid {
+  background-color: #090d16;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.lined-notebook {
+  background-color: #fbf9f5;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    #e5e0d8 31px,
+    #e5e0d8 32px
+  );
+}
+
+.polaroid-serrated {
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+  border-radius: 3px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

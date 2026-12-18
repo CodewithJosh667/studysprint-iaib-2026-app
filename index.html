@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" class="dark" data-theme="midnight-obsidian" data-font="plus-jakarta">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudySprint — Smart Study Planner (IAIB 2026)</title>
+    <script>
+      try {
+        var raw = localStorage.getItem('studysprint_iaib_2026_v4');
+        var st = raw ? JSON.parse(raw) : null;
+        var mapLegacy = {
+          'iaib-midnight': 'midnight-obsidian',
+          'aurora-emerald': 'aurora-forest',
+          'cyber-violet': 'royal-violet',
+          'warm-paper': 'warm-parchment'
+        };
+        var tid = (st && st.themeId) || (st && st.theme === 'light' ? 'crisp-daylight' : 'midnight-obsidian');
+        tid = mapLegacy[tid] || tid;
+        var isDark = tid !== 'crisp-daylight' && tid !== 'warm-parchment';
+        var fid = (st && st.fontId) || 'plus-jakarta';
+        if (fid === 'jetbrains-mono') fid = 'plus-jakarta';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.documentElement.setAttribute('data-theme', tid);
+        document.documentElement.setAttribute('data-font', fid);
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-slate-50 dark:bg-[#0B0D14] text-slate-900 dark:text-slate-100 antialiased selection:bg-indigo-500/20">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
